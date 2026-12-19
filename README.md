@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Moushamir/LaserPrint/releases/latest/download/LaserPrint.apk"><b>⬇️ Télécharger l'APK / Download the APK</b></a>
+  <a href="https://github.com/Moushamir/LaserPrint/raw/main/dist/LaserPrint.apk"><b>⬇️ Télécharger l'APK / Download the APK</b></a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ L'application d'origine fournie avec ces imprimantes (SharpFox) étant peu prati
 - Interface façon **One UI**, **mode sombre**, fonctionne **hors ligne**.
 
 ### Installation
-1. Sur votre téléphone Android (8.0 ou plus récent), touchez **[Télécharger l'APK](https://github.com/Moushamir/LaserPrint/releases/latest/download/LaserPrint.apk)**.
+1. Sur votre téléphone Android (8.0 ou plus récent), touchez **[Télécharger l'APK](https://github.com/Moushamir/LaserPrint/raw/main/dist/LaserPrint.apk)**.
 2. Ouvrez le fichier téléchargé. Si Android le demande, autorisez l'installation depuis votre navigateur.
 3. Si Play Protect affiche « Application inconnue », touchez **Plus de détails › Installer quand même**.
 4. Allumez l'imprimante, ouvrez LaserPrint et touchez **Ajouter** pour la connecter.
@@ -47,7 +47,7 @@ L'application d'origine fournie avec ces imprimantes (SharpFox) étant peu prati
 Si rien ne s'imprime : **Réglages › Langage de l'imprimante**, essayez ESC/POS puis TSPL, avec une **Page de test**.
 
 ### Mises à jour
-L'appli vérifie elle-même les nouvelles versions publiées ici et propose de les installer. La première fois, Android demande d'autoriser LaserPrint à installer des applis : c'est normal.
+L'appli vérifie elle-même les nouvelles versions publiées ici (dossier `dist/`) et propose de les installer. La première fois, Android demande d'autoriser LaserPrint à installer des applis : c'est normal.
 
 ---
 
@@ -68,7 +68,7 @@ The stock app shipped with these printers (SharpFox) is clumsy, so LaserPrint re
 - **One UI** style, **dark mode**, works **offline**.
 
 ### Install
-1. On your Android phone (8.0 or newer), tap **[Download the APK](https://github.com/Moushamir/LaserPrint/releases/latest/download/LaserPrint.apk)**.
+1. On your Android phone (8.0 or newer), tap **[Download the APK](https://github.com/Moushamir/LaserPrint/raw/main/dist/LaserPrint.apk)**.
 2. Open the downloaded file. If Android asks, allow installs from your browser.
 3. If Play Protect shows "Unknown app", tap **More details › Install anyway**.
 4. Turn the printer on, open LaserPrint and tap **Add** to connect it.
@@ -76,7 +76,7 @@ The stock app shipped with these printers (SharpFox) is clumsy, so LaserPrint re
 Nothing prints? Go to **Settings › Printer language**, try ESC/POS then TSPL, and print a **Test page**.
 
 ### Updates
-The app checks for new versions published here and offers to install them. The first time, Android asks you to allow LaserPrint to install apps: this is expected.
+The app checks for new versions published here (`dist/` folder) and offers to install them. The first time, Android asks you to allow LaserPrint to install apps: this is expected.
 
 ---
 

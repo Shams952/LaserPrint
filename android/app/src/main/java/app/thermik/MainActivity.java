@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
     private byte[] saveBytes;
     private String saveName;
     private File pendingApk;
-    private static final String RELEASES = "https://github.com/Moushamir/LaserPrint/releases/download/";
+    private static final String RELEASES = "https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/";
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);

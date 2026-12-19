@@ -850,7 +850,8 @@
   };
 
   /* =================== updates (Android app, from the GitHub releases) =================== */
-  const REPO = 'Moushamir/LaserPrint';
+  // published by pushing dist/latest.json and dist/LaserPrint.apk to the GitHub repository
+  const DIST = 'https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/';
   const appVersion = () => { try { return window.ThermikNative?.version?.() || '2.1.0'; } catch { return '2.1.0'; } };
   const verNum = v => String(v || '').replace(/^v/i, '').split(/[.-]/).map(n => parseInt(n, 10) || 0);
   function isNewer(a, b) {
@@ -868,17 +869,17 @@
     if (manual) toast('Recherche de mise à jour…');
     let rel;
     try {
-      const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+      const r = await fetch(`${DIST}latest.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       rel = await r.json();
     } catch { if (manual) toast('Vérification impossible : êtes-vous connecté à Internet ?'); return; }
     kv('lp.updCheck', String(Date.now()));
-    const cur = appVersion(), tag = String(rel.tag_name || ''), ver = tag.replace(/^v/i, '');
-    const apk = (rel.assets || []).find(x => /\.apk$/i.test(x.name));
+    const cur = appVersion(), tag = String(rel.version || ''), ver = tag.replace(/^v/i, '');
+    const apk = rel.apk && /^[\w.-]+\.apk$/i.test(rel.apk) ? { browser_download_url: DIST + rel.apk, size: +rel.size || 0 } : null;
     if (!apk || !isNewer(tag, cur)) { if (manual) toast(`LaserPrint est à jour (version ${cur})`); return; }
     let later = {}; try { later = JSON.parse(kv('lp.updLater') || '{}'); } catch { /* ignore */ }
     if (!manual && later.tag === tag && Date.now() < later.until) return;
-    const notes = String(rel.body || '').replace(/\r/g, '').replace(/[#*_`>]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    const notes = String(rel.notes || '').replace(/\r/g, '').replace(/[#*_`>]/g, '').replace(/\n{3,}/g, '\n\n').trim();
     const ok = await popup({
       title: `Mise à jour ${ver} disponible`,
       text: `Vous avez la version ${cur}.` + (notes ? `\n\n${notes.length > 600 ? notes.slice(0, 600) + '…' : notes}` : ''),
