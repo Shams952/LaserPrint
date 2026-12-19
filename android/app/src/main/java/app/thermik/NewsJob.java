@@ -32,7 +32,7 @@ import java.util.Set;
  * publishing a message means pushing news.json.
  */
 public class NewsJob extends JobService {
-    static final String DIST = "https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/";
+    static final String DIST = "https://raw.githubusercontent.com/Shams952/LaserPrint/main/dist/";
     private static final int JOB_ID = 4201;
     private static final String CHANNEL = "news";
 

@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
     private File pendingApk;
     private static long lastRendererDeath = 0;
     private static int rendererDeaths = 0;
-    private static final String RELEASES = "https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/";
+    private static final String RELEASES = "https://raw.githubusercontent.com/Shams952/LaserPrint/main/dist/";
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);

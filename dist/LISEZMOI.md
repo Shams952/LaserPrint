@@ -16,7 +16,7 @@ Ajouter un objet dans la liste `messages` de `news.json` :
       "id": "scanpro-2027",
       "title": "Découvrez ScanPro by Shams",
       "text": "Ma nouvelle appli pour scanner vos documents.",
-      "image": "https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/promo-scanpro.jpg",
+      "image": "https://raw.githubusercontent.com/Shams952/LaserPrint/main/dist/promo-scanpro.jpg",
       "button": "Découvrir",
       "url": "https://play.google.com/store/apps/details?id=...",
       "start": "2027-01-10",

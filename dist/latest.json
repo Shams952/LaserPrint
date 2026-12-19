@@ -1,6 +1,6 @@
 {
   "version": "2.1.1",
   "apk": "LaserPrint.apk",
-  "size": 578924,
+  "size": 578940,
   "notes": "- Corrige le plantage à l'ouverture sur Android 14 et plus récent\n- L'appli se relance proprement si l'affichage s'arrête\n- Notifications des nouveautés"
 }
