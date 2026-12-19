@@ -50,7 +50,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     public interface Done { void run(boolean ok); }
 
-    private static final int REQ_PERM = 1, REQ_ENABLE = 2, REQ_FILE = 3, REQ_CAMERA = 4, REQ_SAVE = 5;
+    private static final int REQ_PERM = 1, REQ_ENABLE = 2, REQ_FILE = 3, REQ_CAMERA = 4, REQ_SAVE = 5, REQ_NOTIF = 6;
     private static final String AUTH = "com.shams.leyprint.files";
     private static final String HOME = "https://appassets.androidplatform.net/assets/www/index.html";
 
@@ -123,6 +123,7 @@ public class MainActivity extends Activity {
         web.loadUrl(HOME);
 
         if (isShare(getIntent())) pendingShare = getIntent();
+        NewsJob.schedule(this);
     }
 
     /* ---------- events from the bridge to the page ---------- */
@@ -168,6 +169,7 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         if (code == REQ_PERM) { if (granted()) step(); else finish(false); }
+        if (code == REQ_NOTIF) emitEvent("notif", "ok", notificationsOn());
     }
 
     @Override protected void onActivityResult(int code, int result, Intent data) {
@@ -405,6 +407,20 @@ public class MainActivity extends Activity {
             if (getPackageManager().canRequestPackageInstalls()) openInstaller(f);
             else emitEvent("upderr", "msg", "Installation non autorisée. Réessayez depuis Réglages › LaserPrint.");
         }
+    }
+
+    /* ---------- news notifications ---------- */
+    public void setNotifications(boolean on) {
+        runOnUiThread(() -> {
+            NewsJob.prefs(this).edit().putBoolean("enabled", on).apply();
+            NewsJob.schedule(this);
+            if (on && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+        });
+    }
+    public boolean notificationsOn() {
+        boolean allowed = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        return NewsJob.enabled(this) && allowed;
     }
 
     public void keepScreenOn(boolean on) {

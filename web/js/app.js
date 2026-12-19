@@ -30,18 +30,22 @@
   }
   $('toast').addEventListener('click', e => { if (e.target.id === 'undo' && undoFn) { undoFn(); undoFn = null; $('toast').className = ''; } });
 
-  function popup({ title, text = '', ok = 'OK', cancel = 'Annuler', danger = false, input = null }) {
+  function popup({ title, text = '', ok = 'OK', cancel = 'Annuler', danger = false, input = null, image = '' }) {
     return new Promise(res => {
       const d = $('popup');
+      d.querySelector('.pimg')?.remove();
+      if (image) { const im = document.createElement('img'); im.className = 'pimg'; im.alt = ''; im.src = image; im.onerror = () => im.remove(); d.prepend(im); }
       $('pTitle').textContent = title; $('pText').textContent = text; $('pText').classList.toggle('long', text.length > 70); $('pText').hidden = !text;
       const inp = input !== null ? `<input type="text" id="pInput" value="${esc(input)}">` : '';
       $('pBtns').innerHTML = `${cancel ? `<button type="button" data-r="0">${esc(cancel)}</button>` : ''}<button type="button" data-r="1" class="${danger ? 'danger' : ''}">${esc(ok)}</button>`;
       $('pBtns').insertAdjacentHTML('beforebegin', '');
       d.querySelector('#pInput')?.remove();
       if (inp) $('pBtns').insertAdjacentHTML('beforebegin', inp);
-      const done = r => { d.close(); res(r ? (input !== null ? $('pInput').value : true) : (input !== null ? null : false)); };
+      let settled = false;
+      const finish = v => { if (settled) return; settled = true; d.onclose = null; $('pBtns').onclick = null; res(v); };
+      const done = r => { const v = r ? (input !== null ? $('pInput').value : true) : (input !== null ? null : false); finish(v); d.close(); };
       $('pBtns').onclick = e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); };
-      d.onclose = () => res(input !== null ? null : false);
+      d.onclose = () => { if (!d.open) finish(input !== null ? null : false); };
       d.showModal();
       if (inp) setTimeout(() => { const i = $('pInput'); i.focus(); i.select(); }, 50);
     });
@@ -804,6 +808,7 @@
         ${row('margin', 'Marges par défaut', lbl(MARGINS, S.margin))}
         ${sw('vibrate', 'Vibrer à la fin', 'Quand une impression est terminée')}
         ${sw('awake', "Garder l'écran allumé", 'Pendant une impression')}
+        ${window.ThermikNative?.setNotifications ? `<label class="row"><div class="rt"><b>Notifications</b><small>Nouveautés et mises à jour</small></div><input type="checkbox" class="sw" id="notifSw" ${notifOn() ? 'checked' : ''}></label>` : ''}
       </div>
       <h2 class="sub">Stockage</h2>
       <div class="card list">
@@ -837,6 +842,7 @@
       async ev => { if (ev.target.closest('#copyLog')) { try { await navigator.clipboard.writeText(logLines().join('\n')); toast('Journal copié'); } catch { toast('Sélectionnez le texte pour le copier'); } } });
   });
   $('settingsList').addEventListener('input', e => {
+    if (e.target.id === 'notifSw') { setNotif(e.target.checked); return; }
     const k = e.target.dataset.sk; if (!k) return;
     S[k] = e.target.type === 'checkbox' ? e.target.checked : +e.target.value; saveS();
     if (e.target.type === 'range') { fillRange(e.target); e.target.closest('.row').querySelector('small').textContent = `Niveau ${S.density} sur 15 · imprimantes TSPL`; }
@@ -898,6 +904,50 @@
     catch (err) { updating = false; jobUI('La mise à jour a échoué', String(err.message || err), 0, 'fail'); }
   }
 
+  /* =================== news: messages published in dist/news.json =================== */
+  const notifOn = () => { try { return !!window.ThermikNative?.notificationsOn?.(); } catch { return false; } };
+  function setNotif(on) {
+    try { localStorage.setItem('lp.notifAsked', '1'); } catch { /* ignore */ }
+    try { window.ThermikNative?.setNotifications?.(on); } catch { /* older app */ }
+  }
+  LP.platform.onNotif = e => { const el = $('notifSw'); if (el) el.checked = !!e.ok; if (!e.ok) toast('Notifications refusées : activez-les dans les paramètres Android'); };
+  function openLink(url) {
+    if (!/^(https?:|market:)/i.test(url)) return;
+    if (LP.platform.native) location.href = url; else window.open(url, '_blank', 'noopener');
+  }
+  async function checkNews() {
+    if (updating || $('popup').open) return;
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem('lp.newsSeen') || '[]'); } catch { /* ignore */ }
+    let list = [];
+    try {
+      const r = await fetch(`${DIST}news.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) list = (await r.json()).messages || [];
+    } catch { return; }
+    const today = new Date(), day = d => { const [y, m, dd] = String(d).split('-').map(Number); return new Date(y, m - 1, dd); };
+    const m = list.find(x => x && x.id && !seen.includes(x.id) && (!x.start || day(x.start) <= today) && (!x.end || today < new Date(day(x.end).getTime() + 864e5)));
+    if (!m || $('popup').open) return;
+    seen.push(m.id);
+    try { localStorage.setItem('lp.newsSeen', JSON.stringify(seen.slice(-100))); } catch { /* ignore */ }
+    try { window.ThermikNative?.markSeen?.('msg:' + m.id); } catch { /* older app */ }
+    const image = /^https:\/\//i.test(m.image || '') ? m.image : '';
+    const ok = await popup({ title: String(m.title || 'LaserPrint'), text: String(m.text || ''), image, ok: m.url ? String(m.button || 'Découvrir') : 'OK', cancel: m.url ? 'Fermer' : null });
+    if (ok && m.url) openLink(String(m.url));
+  }
+  async function askNotifOnce() {
+    const N = window.ThermikNative;
+    if (!N?.setNotifications || updating || $('popup').open) return;
+    try { if (localStorage.getItem('lp.notifAsked')) return; } catch { return; }
+    if (notifOn()) { setNotif(true); return; }
+    const ok = await popup({ title: 'Rester informé ?', text: "Recevez une notification quand une mise à jour ou une nouveauté de LaserPrint est disponible.", ok: 'Activer', cancel: 'Non merci' });
+    setNotif(ok);
+  }
+  async function startupChecks() {
+    await checkUpdate(false);
+    await checkNews();
+    await askNotifOnce();
+  }
+
   /* =================== boot =================== */
   (async () => {
     showTab('home');
@@ -905,7 +955,7 @@
     if (saved && saved.pages) { doc = Object.assign(newDoc(), saved); doc.opt = { ...defOpt(), ...saved.opt }; }
     renderHome();
     if (S.deviceId) printer.restore(S.deviceId, S.deviceName).then(ok => { if (ok) toast(`Reconnectée à ${printer.name}`); renderPrinterCard(); });
-    setTimeout(() => checkUpdate(false), 2500);
+    setTimeout(startupChecks, 2500);
     if (!LP.platform.native && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   })();
 })();

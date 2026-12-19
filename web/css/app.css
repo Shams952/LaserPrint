@@ -276,6 +276,7 @@ dialog::backdrop{background:#0005}
 
 dialog.popup{width:min(92vw,420px);border:0;border-radius:var(--r);background:var(--card);color:var(--ink);padding:24px 24px 12px;margin:auto auto calc(16px + var(--sb))}
 dialog.popup[open]{animation:up .25s var(--ease)}
+.popup .pimg{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:2/1;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--field)}
 .popup h3{margin:0 0 10px;font-size:19px;font-weight:700;text-align:center}
 .popup p{margin:0 0 16px;color:var(--sub);font-size:15px;text-align:center}
 .popup p{white-space:pre-line;max-height:46vh;overflow:auto}.popup p:has(br),.popup p.long{text-align:start}

@@ -15,6 +15,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- in-app updates: open Android's installer for a new version downloaded from GitHub -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- news and update notifications, checked every few hours (keeps running after a restart) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- camera app used for "Scanner" (no camera permission needed: the camera app takes the photo) -->
     <queries>
@@ -63,6 +66,10 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".NewsJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.shams.leyprint.files"

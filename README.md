@@ -36,6 +36,7 @@ L'application d'origine fournie avec ces imprimantes (SharpFox) étant peu prati
 - **Export PDF compressé** à partager (Drive, WhatsApp, e-mail…) ou à enregistrer.
 - **Historique** des impressions avec réimpression en un geste.
 - **Mises à jour intégrées** : l'appli prévient quand une nouvelle version est disponible et l'installe en un geste.
+- **Notifications** des nouveautés (désactivables dans les Réglages).
 - Interface façon **One UI**, **mode sombre**, fonctionne **hors ligne**.
 
 ### Installation
@@ -65,6 +66,7 @@ The stock app shipped with these printers (SharpFox) is clumsy, so LaserPrint re
 - **Compressed PDF export** to share (Drive, WhatsApp, email…) or save.
 - **Print history** with one-tap reprint.
 - **Built-in updates**: the app tells you when a new version is out and installs it in one tap.
+- **Notifications** about news (can be turned off in Settings).
 - **One UI** style, **dark mode**, works **offline**.
 
 ### Install

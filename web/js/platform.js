@@ -9,6 +9,7 @@
   window.ThermikNativeEvent = (s, e) => {
     e = e || JSON.parse(s);
     if (e.t === 'upd' || e.t === 'updok' || e.t === 'upderr') { LP.platform.onUpdate?.(e); return; }
+    if (e.t === 'notif') { LP.platform.onNotif?.(e); return; }
     if (e.t === 'saved') { const w = waiters.shift(); w && (e.ok ? w.res(e.name) : w.rej(new Error(e.msg || 'Annulé'))); }
   };
 

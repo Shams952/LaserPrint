@@ -131,6 +131,11 @@ public class PrinterBridge {
     /** Downloads a new APK from this app's GitHub releases and opens Android's installer. */
     @JavascriptInterface public void installUpdate(String url, long size) { act.installUpdate(url, size); }
 
+    /** News and update notifications (checked in the background every few hours). */
+    @JavascriptInterface public void setNotifications(boolean on) { act.setNotifications(on); }
+    @JavascriptInterface public boolean notificationsOn() { return act.notificationsOn(); }
+    @JavascriptInterface public void markSeen(String key) { NewsJob.markSeen(act, key); }
+
     public void logMsg(String msg) { log(msg); }
 
     /** Sends one print job. speed: fast | normal | safe. Answers with prog / done / err events. */
