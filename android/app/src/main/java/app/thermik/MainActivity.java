@@ -20,6 +20,7 @@ import android.os.Bundle;
 import android.util.Base64;
 import android.view.View;
 import android.view.Window;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -64,6 +65,8 @@ public class MainActivity extends Activity {
     private byte[] saveBytes;
     private String saveName;
     private File pendingApk;
+    private static long lastRendererDeath = 0;
+    private static int rendererDeaths = 0;
     private static final String RELEASES = "https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/";
 
     @Override protected void onCreate(Bundle saved) {
@@ -94,6 +97,18 @@ public class MainActivity extends Activity {
                 Uri u = r.getUrl();
                 if ("appassets.androidplatform.net".equals(u.getHost())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                return true;
+            }
+            // The page's engine can be stopped by Android (low memory) or crash: rebuild the screen instead of closing the app.
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                long now = System.currentTimeMillis();
+                rendererDeaths = now - lastRendererDeath < 30000 ? rendererDeaths + 1 : 1;
+                lastRendererDeath = now;
+                if (v == web) {
+                    web = null;
+                    try { v.destroy(); } catch (Exception ignored) { }
+                    if (rendererDeaths <= 2) recreate(); else finish();
+                }
                 return true;
             }
             @Override public void onPageFinished(WebView v, String url) {
@@ -128,7 +143,7 @@ public class MainActivity extends Activity {
 
     /* ---------- events from the bridge to the page ---------- */
     public void emit(String json) {
-        runOnUiThread(() -> web.evaluateJavascript("window.ThermikNativeEvent&&window.ThermikNativeEvent(" + JSONObject.quote(json) + ")", null));
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.ThermikNativeEvent&&window.ThermikNativeEvent(" + JSONObject.quote(json) + ")", null); });
     }
 
     /* ---------- Bluetooth permissions and power ---------- */
@@ -241,7 +256,7 @@ public class MainActivity extends Activity {
                 }
                 o.put("items", items);
             }
-            web.evaluateJavascript("window.thermikShare&&window.thermikShare(" + o + ")", null);
+            if (web != null) web.evaluateJavascript("window.thermikShare&&window.thermikShare(" + o + ")", null);
         } catch (Exception ignored) { }
     }
 
@@ -462,6 +477,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         // let the page close an open sheet first
+        if (web == null) { super.onBackPressed(); return; }
         web.evaluateJavascript("window.thermikBack?window.thermikBack():false", v -> {
             if (!"true".equals(v)) MainActivity.super.onBackPressed();
         });

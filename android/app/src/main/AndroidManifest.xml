@@ -18,6 +18,8 @@
     <!-- news and update notifications, checked every few hours (keeps running after a restart) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- required since Android 14 to schedule a job that waits for the network -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- camera app used for "Scanner" (no camera permission needed: the camera app takes the photo) -->
     <queries>

@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "apk": "LaserPrint.apk",
-  "size": 578728,
-  "notes": "Première version publique :\n- Scan avec recadrage automatique\n- Aperçu avant impression et organisation des pages\n- Orientation, ajustement A4, export PDF compressé\n- Mode sombre et mises à jour depuis l'appli\n- Notifications des nouveautés"
+  "size": 578924,
+  "notes": "- Corrige le plantage à l'ouverture sur Android 14 et plus récent\n- L'appli se relance proprement si l'affichage s'arrête\n- Notifications des nouveautés"
 }

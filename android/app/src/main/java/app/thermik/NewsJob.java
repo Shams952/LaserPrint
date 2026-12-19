@@ -41,6 +41,9 @@ public class NewsJob extends JobService {
 
     /** Starts (or keeps) the periodic check; stops it when notifications are off. */
     static void schedule(Context c) {
+        try { doSchedule(c); } catch (Exception ignored) { }  // never let notifications break the app
+    }
+    private static void doSchedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
         if (js == null) return;
         if (!enabled(c)) { js.cancel(JOB_ID); return; }

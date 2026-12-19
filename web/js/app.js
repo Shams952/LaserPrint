@@ -858,7 +858,7 @@
   /* =================== updates (Android app, from the GitHub releases) =================== */
   // published by pushing dist/latest.json and dist/LaserPrint.apk to the GitHub repository
   const DIST = 'https://raw.githubusercontent.com/Moushamir/LaserPrint/main/dist/';
-  const appVersion = () => { try { return window.ThermikNative?.version?.() || '2.1.0'; } catch { return '2.1.0'; } };
+  const appVersion = () => { try { return window.ThermikNative?.version?.() || '2.1.1'; } catch { return '2.1.1'; } };
   const verNum = v => String(v || '').replace(/^v/i, '').split(/[.-]/).map(n => parseInt(n, 10) || 0);
   function isNewer(a, b) {
     const x = verNum(a), y = verNum(b);
