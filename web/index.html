@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LaserPrint by Shams</title>
+<meta name="description" content="Imprimez photos, documents, scans et notes sur votre imprimante thermique Bluetooth.">
+<meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#010101" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- icon set: rounded line icons in the One UI spirit -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4.5 17.5 5-5 3.5 3.5 2-2 4.5 4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8.5l4 4V20.5H6z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h14v10l-5 5H5z"/><path d="M14 19.5v-5h5M8.5 9h7M8.5 12.5h4"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 19h1M19 14h1"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2.5"/><path d="M9 4.5V3.5h6v2H9zM9 11h6M9 14.5h4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></symbol>
+    <symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4.5l3 2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></symbol>
+    <symbol id="i-rotl" viewBox="0 0 24 24"><path d="M8 4 4.5 7.5 8 11"/><path d="M4.5 7.5H14a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-rotr" viewBox="0 0 24 24"><path d="M16 4l3.5 3.5L16 11"/><path d="M19.5 7.5H10a5.5 5.5 0 0 0 0 11h5"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4v2M18 6l-1.5 1.5M20 10h-2M12 6l1 1"/><path d="m15 9 1.5 1.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.8 6.6-4M8.7 13.2l6.6 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3.5h8.5l4 4V20.5H6z"/><path d="M14 3.5V8h4.5M8.5 17v-4h1.4a1.3 1.3 0 0 1 0 2.6H8.5M13 13v4h1a2 2 0 0 0 0-4z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.7L16 9.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M8.5 11h5M11 8.5v5"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/></symbol>
+    <symbol id="i-pagel" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L5 18a1.8 1.8 0 0 0 1.6 2.5h10.8A1.8 1.8 0 0 0 19 18l-5-8.5v-6M7.5 14.5h9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+    <symbol id="i-invert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ================= TAB: home ================= -->
+  <section class="screen tab" id="s-home">
+    <header class="appbar"><span class="at">LaserPrint</span><button class="ib" type="button" id="hBt" aria-label="Imprimante"><svg><use href="#i-bt"/></svg></button></header>
+    <div class="hero"><h1>LaserPrint</h1><p>by Shams</p></div>
+    <div class="content">
+      <div class="card printer-card" id="printerCard"></div>
+      <div class="card resume" id="resumeCard" hidden></div>
+      <h2 class="sub">Imprimer</h2>
+      <div class="card sources" id="sources"></div>
+      <div class="sechead" id="recentHead" hidden><h2 class="sub">Récents</h2><button class="link" type="button" data-tab="history">Tout afficher</button></div>
+      <div class="card list" id="recentList" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB: history ================= -->
+  <section class="screen tab" id="s-history">
+    <header class="appbar"><span class="at">Historique</span><button class="ib" type="button" id="histMore" aria-label="Plus"><svg><use href="#i-more"/></svg></button></header>
+    <div class="hero"><h1>Historique</h1><p id="histCount"></p></div>
+    <div class="content" id="historyList"></div>
+  </section>
+
+  <!-- ================= TAB: settings ================= -->
+  <section class="screen tab" id="s-settings">
+    <header class="appbar"><span class="at">Réglages</span></header>
+    <div class="hero"><h1>Réglages</h1><p>Imprimante, papier et préférences</p></div>
+    <div class="content" id="settingsList"></div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button type="button" data-tab="home"><svg><use href="#i-home"/></svg><span>Accueil</span></button>
+    <button type="button" data-tab="history"><svg><use href="#i-history"/></svg><span>Historique</span></button>
+    <button type="button" data-tab="settings"><svg><use href="#i-gear"/></svg><span>Réglages</span></button>
+  </nav>
+
+  <!-- ================= viewer / print preview ================= -->
+  <section class="screen push" id="s-viewer">
+    <header class="bar">
+      <button class="ib" type="button" data-back aria-label="Retour"><svg><use href="#i-back"/></svg></button>
+      <button class="btitle" type="button" id="vTitle"><b>Document</b><small id="vCount"></small></button>
+      <button class="ib" type="button" id="vOrganize" aria-label="Organiser les pages"><svg><use href="#i-grid"/></svg></button>
+      <button class="ib" type="button" id="vMore" aria-label="Plus d'options"><svg><use href="#i-more"/></svg></button>
+    </header>
+    <div class="vmode">
+      <div class="seg small" id="vMode" role="group" aria-label="Type d'aperçu">
+        <button type="button" data-v="thermal" aria-pressed="true">Rendu thermique</button>
+        <button type="button" data-v="color" aria-pressed="false">Original</button>
+      </div>
+    </div>
+    <div class="sheets" id="sheets"></div>
+    <div class="dots" id="vDots"></div>
+    <div class="pagetools" id="pageTools">
+      <button type="button" data-tool="crop"><svg><use href="#i-crop"/></svg><span>Recadrer</span></button>
+      <button type="button" data-tool="rotate"><svg><use href="#i-rotr"/></svg><span>Pivoter</span></button>
+      <button type="button" data-tool="filter"><svg><use href="#i-filter"/></svg><span>Rendu</span></button>
+      <button type="button" data-tool="delete"><svg><use href="#i-trash"/></svg><span>Supprimer</span></button>
+      <button type="button" data-tool="add"><svg><use href="#i-plus"/></svg><span>Ajouter</span></button>
+    </div>
+    <div class="vpanel">
+      <div class="chips" id="optChips"></div>
+      <div class="vbottom">
+        <button class="vsum" type="button" id="vSum"><b id="vSum1"></b><small id="vSum2"></small></button>
+        <button class="primary" type="button" id="vPrint"><svg><use href="#i-printer"/></svg><span>Imprimer</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= page organizer ================= -->
+  <section class="screen push" id="s-organizer">
+    <header class="bar">
+      <button class="ib" type="button" data-back aria-label="Retour"><svg><use href="#i-back"/></svg></button>
+      <div class="btitle"><b id="oTitle">Organiser</b><small id="oSub"></small></div>
+      <button class="tbtn" type="button" id="oSelect">Sélectionner</button>
+    </header>
+    <p class="hint" id="oHint">Touchez une page pour la modifier · appui long puis glissez pour la déplacer</p>
+    <div class="ogrid" id="ogrid"></div>
+    <div class="selbar" id="selbar" hidden>
+      <button type="button" data-sel="all"><svg><use href="#i-select"/></svg><span>Tout</span></button>
+      <button type="button" data-sel="rotate"><svg><use href="#i-rotr"/></svg><span>Pivoter</span></button>
+      <button type="button" data-sel="dup"><svg><use href="#i-copy"/></svg><span>Dupliquer</span></button>
+      <button type="button" data-sel="del" class="danger"><svg><use href="#i-trash"/></svg><span>Supprimer</span></button>
+    </div>
+  </section>
+
+  <!-- ================= page editor ================= -->
+  <section class="screen push dark" id="s-editor">
+    <header class="bar">
+      <button class="ib" type="button" id="eCancel" aria-label="Annuler"><svg><use href="#i-close"/></svg></button>
+      <div class="btitle"><b>Modifier la page</b><small id="eSub"></small></div>
+      <button class="ib accent" type="button" id="eDone" aria-label="Valider"><svg><use href="#i-check"/></svg></button>
+    </header>
+    <div class="stage" id="eStage"><div class="ewrap" id="eWrap"><canvas id="eCanvas"></canvas><svg id="eOverlay"></svg></div></div>
+    <div class="etools" id="eTools"></div>
+    <div class="etabs" id="eTabs">
+      <button type="button" data-etab="crop" aria-pressed="true"><svg><use href="#i-crop"/></svg><span>Recadrer</span></button>
+      <button type="button" data-etab="filter" aria-pressed="false"><svg><use href="#i-filter"/></svg><span>Rendu</span></button>
+      <button type="button" data-etab="adjust" aria-pressed="false"><svg><use href="#i-sun"/></svg><span>Réglages</span></button>
+    </div>
+  </section>
+
+  <!-- ================= note ================= -->
+  <section class="screen push" id="s-note">
+    <header class="bar">
+      <button class="ib" type="button" data-back aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+      <div class="btitle"><b>Nouvelle note</b></div>
+      <button class="tbtn strong" type="button" id="nDone">Ajouter</button>
+    </header>
+    <div class="formwrap">
+      <input type="text" id="nTitle" class="bigfield" placeholder="Titre (facultatif)">
+      <textarea id="nBody" class="bodyfield" placeholder="Écrivez ou collez votre texte…"></textarea>
+      <div class="card list">
+        <div class="row col"><div class="rt"><b>Police</b></div>
+          <div class="seg" id="nFont"><button type="button" data-v="sans">Moderne</button><button type="button" data-v="serif">Classique</button><button type="button" data-v="mono">Machine</button></div></div>
+        <div class="row col"><div class="rt"><b>Taille du texte</b></div>
+          <div class="seg" id="nSize"><button type="button" data-v="10">Petit</button><button type="button" data-v="12">Normal</button><button type="button" data-v="16">Grand</button><button type="button" data-v="24">Très grand</button></div></div>
+        <div class="row col"><div class="rt"><b>Alignement</b></div>
+          <div class="seg" id="nAlign"><button type="button" data-v="left">Gauche</button><button type="button" data-v="center">Centré</button><button type="button" data-v="justify">Justifié</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QR code ================= -->
+  <section class="screen push" id="s-qr">
+    <header class="bar">
+      <button class="ib" type="button" data-back aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+      <div class="btitle"><b>QR code</b></div>
+      <button class="tbtn strong" type="button" id="qDone">Ajouter</button>
+    </header>
+    <div class="formwrap">
+      <div class="qrprev card"><canvas id="qPrev" width="200" height="200"></canvas></div>
+      <div class="seg" id="qType"><button type="button" data-v="url">Lien</button><button type="button" data-v="text">Texte</button><button type="button" data-v="wifi">Wi-Fi</button></div>
+      <div id="qFields"></div>
+      <div class="card list">
+        <label class="row"><div class="rt"><b>Légende</b><small>Texte sous le QR code</small></div><input type="text" id="qCaption" class="inline" placeholder="Facultatif"></label>
+        <div class="row col"><div class="rt"><b>Taille</b><small><output id="qSizeOut"></output> mm</small></div><input type="range" id="qSize" min="20" max="160" value="60"></div>
+        <div class="row col"><div class="rt"><b>Nombre par feuille</b><small>Pour une planche d'étiquettes</small></div>
+          <div class="seg" id="qCount"><button type="button" data-v="1">1</button><button type="button" data-v="4">4</button><button type="button" data-v="9">9</button><button type="button" data-v="20">20</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= full-screen zoom ================= -->
+  <section class="screen push black" id="s-zoom">
+    <header class="bar">
+      <button class="ib" type="button" data-back aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+      <div class="btitle"><b id="zTitle">Feuille</b><small>Pincez pour zoomer</small></div>
+    </header>
+    <div class="zstage" id="zStage"><canvas id="zCanvas"></canvas></div>
+  </section>
+</div>
+
+<!-- bottom sheets -->
+<dialog class="sheet" id="sheet"><div class="grab"></div><div class="sheet-title"><h3 id="shTitle"></h3><button class="ib" type="button" data-close aria-label="Fermer"><svg><use href="#i-close"/></svg></button></div><div class="sheet-body" id="shBody"></div></dialog>
+<dialog class="sheet" id="sheet2"><div class="grab"></div><div class="sheet-title"><h3 id="sh2Title"></h3><button class="ib" type="button" data-close aria-label="Fermer"><svg><use href="#i-close"/></svg></button></div><div class="sheet-body" id="sh2Body"></div></dialog>
+
+<!-- One UI pop-up dialog -->
+<dialog class="popup" id="popup"><h3 id="pTitle"></h3><p id="pText"></p><div class="pbtns" id="pBtns"></div></dialog>
+
+<!-- print job progress -->
+<div class="job" id="job" hidden>
+  <div class="jicon"><svg><use href="#i-printer"/></svg></div>
+  <div class="jt"><b id="jTitle">Impression…</b><small id="jSub"></small><div class="jbar"><i id="jBar"></i></div></div>
+  <button class="tbtn" type="button" id="jCancel">Annuler</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fPhotos" accept="image/*" multiple hidden>
+<input type="file" id="fFiles" accept="application/pdf,image/*" multiple hidden>
+<input type="file" id="fScan" accept="image/*" capture="environment" hidden>
+
+<script src="lib/qrcode.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/printer.js"></script>
+<script src="js/store.js"></script>
+<script src="js/imaging.js"></script>
+<script src="js/pdfout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
